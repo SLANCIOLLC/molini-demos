@@ -168,9 +168,11 @@
         window.voiceflow.chat.load({
           verify: { projectID: '6b0ffd566a9df6bacc893a69' },
           url: 'https://general-runtime.voiceflow.com',
+          versionID: 'production',
           voice: {
             url: 'https://runtime-api.voiceflow.com'
           },
+          assistant: { persistence: 'sessionStorage', color: '#004299', fontFamily: 'Open Sans', stylesheet: 'data:text/css,a%5Bhref%5D%7Bcolor%3A%23004299%20!important%3Btext-decoration%3Aunderline%7D' },
           render: {
             mode: 'embedded',
             target: document.getElementById('gs-concierge')

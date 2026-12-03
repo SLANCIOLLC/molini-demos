@@ -1,0 +1,85 @@
+<!-- Jerry Miller landing page DRAFT v0.1 (2026-12-03). Not pushed. Open items: Voiceflow projectID and concierge name. Facts read from jerrymillernow.com on 2026-12-03. Paste into one GHL Custom Code element. -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+.gsl{--ink:#111111;--soft:#555555;--rule:#D9D9D9;--accent:#EC4C4C;position:fixed;inset:0;display:flex;flex-direction:column;font-family:"Open Sans",Arial,sans-serif;color:var(--ink);background:#fff;overflow:hidden;box-sizing:border-box}
+.gsl *{box-sizing:border-box;margin:0}
+.gsl .top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--rule)}
+.gsl .top img{display:block;height:44px;width:auto}
+.gsl .top span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.gsl .main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.6vw,40px);padding:clamp(16px,3vh,36px) clamp(16px,3vw,40px);align-items:stretch}
+.gsl .copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.gsl h1{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(26px,min(3.2vw,5.4vh),52px);line-height:1.08;font-weight:900;color:var(--ink);margin:0 0 clamp(10px,1.8vh,18px);text-wrap:balance}
+.gsl .sub{font-size:clamp(15px,min(1.3vw,2.3vh),19px);line-height:1.5;color:var(--soft);margin:0 0 clamp(14px,2.6vh,28px);max-width:40ch}
+.gsl .pitch{font-size:clamp(14px,min(1.15vw,2vh),16px);line-height:1.55;color:var(--ink);margin:0 0 clamp(10px,1.8vh,18px);max-width:52ch}
+.gsl .why{display:flex;flex-direction:column;gap:8px;margin:0 0 clamp(10px,1.8vh,18px);font-size:clamp(13px,1.05vw,14.5px);line-height:1.5;color:var(--ink);max-width:52ch}
+.gsl .why .lab{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2px}
+.gsl .why b{color:var(--ink);font-weight:800}
+.gsl .panel{position:relative;min-width:0;min-height:0;border:1px solid var(--rule);background:#fff}
+.gsl #gs-concierge{position:absolute;inset:0;width:100%;height:100%}
+.gsl .foot{flex:none;padding:8px clamp(16px,3vw,40px);font-size:11px;color:var(--soft);border-top:1px solid var(--rule)}
+@media (min-width:821px) and (max-height:780px){
+  .gsl .why{gap:5px;font-size:13px;line-height:1.45}
+ .gsl .pitch{font-size:14px;line-height:1.45;margin-bottom:8px}
+ .gsl .sub{margin-bottom:10px}
+ .gsl .why .lab{margin-bottom:0}
+}
+@media (max-width:820px){
+ .gsl{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .gsl .panel{min-height:460px;flex:none}
+ .gsl .main{flex:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px 16px}
+ .gsl .copy{justify-content:flex-start}
+ .gsl h1{font-size:clamp(22px,6.4vw,30px);margin-bottom:6px}
+ .gsl .sub{font-size:14px;margin-bottom:10px}
+  .gsl .why{font-size:13px}
+ .gsl .pitch{font-size:14px}
+ .gsl .top img{height:34px}
+ .gsl .top span{display:none}
+}
+</style>
+
+<div class="gsl" lang="en">
+<header class="top">
+<img src="data:image/png;base64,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" alt="Jerry Miller">
+<span>Private demo</span>
+</header>
+<main class="main">
+<div class="copy">
+<h1>One Front Door to Every Venture</h1>
+<p class="sub">Speaking, media, advertising, and business brokerage, answered by one concierge.</p>
+<p class="pitch">[CONCIERGE NAME] is the virtual concierge for Jerry Miller's companies. It answers the questions people ask most, at any hour: how to book a speaker, how to reach VMV Brands for advertising, how to get featured on I LOVE CVille, and how to start a business brokerage or funding conversation. Anything that needs judgment goes straight to Jerry's team.</p>
+<div class="why">
+<span class="lab">Why it is worth considering</span>
+<div><b>Answers outside office hours.</b> A speaking or advertising inquiry that arrives at night gets a clear answer now, not a voicemail on Monday.</div>
+<div><b>Staff time goes to the conversations that need a person.</b> Repeat questions about rates, categories and submissions are handled before they reach the team.</div>
+<div><b>Answers come from published information.</b> When the concierge does not know, it says so and passes the inquiry to the right team.</div>
+</div>
+</div>
+<div class="panel"><div id="gs-concierge"></div></div>
+</main>
+<footer class="foot">Demo prepared by Molini Studio for Jerry Miller. Inquiries in this demo go to Molini Studio.</footer>
+</div>
+
+<script type="text/javascript">
+  (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '6b1169d92b86bf115cc2f29b' },
+          url: 'https://general-runtime.voiceflow.com',
+          voice: {
+            url: 'https://runtime-api.voiceflow.com'
+          },
+          environmentID: 'main',
+          versionVariant: 'published',
+          render: {
+            mode: 'embedded',
+            target: document.getElementById('gs-concierge')
+          }
+        });
+      }
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>

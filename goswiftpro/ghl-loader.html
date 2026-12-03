@@ -1,9 +1,9 @@
-<!-- GHL loader for landing-v3.html. Paste this whole block into ONE Custom Code element on the Private Demo step. Loads the page from GitHub Pages, so edits to the repo show without re-pasting. Version 1.0 (2026-12-02). -->
 <div id="gs-root"></div>
 <script>
 (function(){
 var root=document.getElementById('gs-root');
-fetch('https://slanciollc.github.io/molini-demos/goswiftpro/landing-v3.html',{cache:'no-store'})
+var src='https://slanciollc.github.io/molini-demos/goswiftpro/landing.html?v='+Date.now();
+fetch(src,{cache:'no-store'})
 .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
 .then(function(t){
 var doc=new DOMParser().parseFromString(t,'text/html');

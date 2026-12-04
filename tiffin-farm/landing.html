@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiffin Farm: Demo</title>
+<meta name="description" content="A private demo of the Tiffin Farm virtual concierge, prepared by Molini Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Brand colors read from tiffinfarm.com computed styles on the build date (2026-12-03).
+   --paper #F6F2E9, --paper-2 #EFE9DC, --ink #2E2A24, --ink-soft #6B6459,
+   --bronze-text #7A5E36, --line #D9D2C2, --green #45603E, --field #FFFDF8. */
+:root{
+  --paper:#F6F2E9; --paper-2:#EFE9DC; --ink:#2E2A24; --ink-soft:#6B6459;
+  --bronze:#7A5E36; --line:#D9D2C2; --green:#45603E; --field:#FFFDF8;
+  --display:"Fraunces",Georgia,serif; --sans:"Karla","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--bronze)}
+.gsl{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--paper)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 40px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{height:40px;width:auto;display:block}
+.brand span{font-family:var(--display);font-size:20px;font-weight:400}
+.tag{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);border:1px solid var(--line);padding:6px 12px}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:5fr 7fr;gap:0}
+.pitch{padding:40px 48px 24px 40px;overflow:hidden;display:flex;flex-direction:column;gap:18px;min-height:0}
+.label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+h1{font-family:var(--display);font-weight:350;font-size:clamp(32px,3.4vw,46px);line-height:1.12;letter-spacing:-.005em}
+.sub{font-family:var(--display);font-style:italic;font-weight:300;font-size:20px;line-height:1.35;color:var(--ink-soft)}
+.pitch p.body{font-size:16px;max-width:52ch}
+.why{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.why h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.why li{font-size:15px;max-width:56ch}
+.why li strong{font-weight:700}
+.facts{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{font-size:15px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;padding:12px 18px;font-size:14px;letter-spacing:.08em;align-self:flex-start}
+.panel{background:var(--paper-2);border-left:1px solid var(--line);padding:28px 40px 28px 32px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.panel .label{color:var(--bronze)}
+.panel h2{font-family:var(--display);font-weight:350;font-size:26px;line-height:1.2}
+.panel p.note{font-size:14px;color:var(--ink-soft)}
+#tiffin-demo{flex:1 1 auto;min-height:420px;background:var(--field);border:1px solid var(--line)}
+footer{flex:0 0 auto;border-top:1px solid var(--line);padding:10px 40px;font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Short desktop screens: hide the facts block and tighten spacing so nothing runs into the footer. */
+@media (min-width:821px) and (max-height:780px){
+  .facts{display:none}
+  .pitch{padding-top:28px;gap:12px}
+  .why{padding-top:10px;gap:6px}
+  .panel{padding-top:20px;padding-bottom:20px}
+}
+/* Phones: the page scrolls, pitch first, concierge panel keeps a minimum height of 460px. */
+@media (max-width:820px){
+  .gsl{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .top{padding:12px 16px}
+  main{grid-template-columns:1fr;flex:none}
+  .pitch{padding:24px 16px 8px;overflow:visible}
+  .panel{border-left:0;border-top:1px solid var(--line);padding:20px 16px 24px;min-height:460px}
+  #tiffin-demo{min-height:420px}
+  .facts{grid-template-columns:1fr}
+  footer{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="gsl" id="gsl-root">
+  <header class="top">
+    <a class="brand" href="#" aria-label="Tiffin Farm">
+      <img src="https://www.tiffinfarm.com/tf-mark-ink.svg" alt="Tiffin Farm logo">
+    </a>
+    <span class="tag">Private demo</span>
+  </header>
+
+  <main>
+    <section class="pitch" aria-labelledby="h1">
+      <div class="label">Tiffin Farm, Free Union, Virginia</div>
+      <h1 id="h1">A family farm, event venue and brewery in Free Union, Virginia</h1>
+      <p class="sub">Blue Ridge views and room to gather, 20 minutes from Charlottesville.</p>
+      <p class="body">Tiffin Farm&rsquo;s virtual concierge, Tiffin Concierge, answers the questions your guests and couples ask again and again: what the barn looks like, how a tour works, when the tap room is open, and how to join the beef waitlist. It is virtual support for your own team. It answers at any hour and passes anything that needs a personal touch to your people.</p>
+      <div class="why">
+        <h2>Why it is worth considering</h2>
+        <ul>
+          <li><strong>Answers when the phone is quiet.</strong> A wedding inquiry at 10 at night gets a reply from your own published information, not a voicemail.</li>
+          <li><strong>Office time goes to the calls that need a person.</strong> Tour bookings and planning conversations stay with your team, with the details already gathered.</li>
+          <li><strong>Answers from what you publish.</strong> The concierge speaks from Tiffin Farm&rsquo;s own pages, so guests hear the same story your website tells.</li>
+        </ul>
+      </div>
+      <dl class="facts" aria-label="Facts from the Tiffin Farm website">
+        <div><dt>Address</dt><dd>1800 Tiffin Farm Lane, Free Union, VA 22940</dd></div>
+        <div><dt>Brewery</dt><dd>Fridays and Sundays</dd></div>
+        <div><dt>Location</dt><dd>20 minutes from Charlottesville</dd></div>
+      </dl>
+    </section>
+
+    <aside class="panel" aria-labelledby="gs-h2">
+      <div class="label">Your concierge</div>
+      <h2 id="gs-h2">Ask Tiffin Concierge a question</h2>
+      <p class="note">Virtual support for the Tiffin Farm team. Try asking about weddings, tours, or the brewery.</p>
+      <div id="tiffin-demo"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Demo prepared by Molini Studio for Tiffin Farm. Inquiries in this demo go to Molini Studio.</span>
+    <span>&copy; 2026 Tiffin Farm, LLC</span>
+  </footer>
+</div>
+
+<script type="text/javascript">
+  (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '6b115527bcee32620180bac6' },
+          url: 'https://general-runtime.voiceflow.com',
+          voice: {
+            url: 'https://runtime-api.voiceflow.com'
+          },
+          environmentID: 'main',
+          versionVariant: 'published',
+          render: {
+            mode: 'embedded',
+            target: document.getElementById('tiffin-demo')
+          }
+        });
+      }
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>
+</body>
+</html>

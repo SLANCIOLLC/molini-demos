@@ -41,9 +41,8 @@ main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:5fr 7fr;gap:0
 .gsl .pitch .sub{margin-bottom:16px !important;line-height:1.35 !important;font-size:19px}
 .gsl .pitch p.body{margin-bottom:16px !important;line-height:1.55 !important;font-size:15px}
 .gsl .pitch .why{margin:0 !important}
-.gsl .pitch .place{margin:0 !important}
-.gsl .pitch .place img{display:block;width:100%;max-width:640px;height:200px;object-fit:cover}
-.gsl .pitch .place figcaption{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin-top:6px}
+.gsl .strip{flex:0 0 auto;margin:0;height:clamp(100px,15vh,150px);overflow:hidden}
+.gsl .strip img{display:block;width:100%;height:100%;object-fit:cover}
 .pitch .label{margin-bottom:12px}
 .pitch h1{margin-bottom:12px}
 .pitch .sub{margin-bottom:20px}
@@ -65,7 +64,7 @@ h1{font-family:var(--display);font-weight:350;font-size:clamp(32px,3.4vw,46px);l
 .panel .label{color:var(--bronze)}
 .panel h2{font-family:var(--display);font-weight:350;font-size:26px;line-height:1.2}
 .panel p.note{font-size:14px;color:var(--ink-soft)}
-#tiffin-demo{flex:0 0 auto;width:100%;max-width:400px;height:clamp(420px,60vh,600px);margin:0 auto;background:var(--field);border:1px solid var(--line)}
+#tiffin-demo{flex:0 0 auto;width:100%;max-width:400px;height:clamp(380px,52vh,560px);margin:0 auto;background:var(--field);border:1px solid var(--line)}
 footer{flex:0 0 auto;background:#2E2A24;color:#F6F2E9;padding:12px 40px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap}
 footer a{color:#F6F2E9;text-decoration:underline;text-underline-offset:3px}
 footer a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
@@ -74,7 +73,7 @@ footer a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
 @media (min-width:821px) and (max-height:780px){
   .facts{display:none}
   .pitch{padding-top:28px}
-  .place{display:none}
+  .strip{display:none}
   .pitch .label{margin-bottom:8px}
   .pitch h1{margin-bottom:8px}
   .pitch .sub{margin-bottom:14px}
@@ -89,7 +88,8 @@ footer a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
   main{grid-template-columns:1fr;flex:none}
   .pitch{padding:24px 16px 8px;overflow:visible}
   .panel{border-left:0;border-top:1px solid var(--line);padding:20px 16px 24px;min-height:460px}
-  #tiffin-demo{max-width:400px;height:clamp(420px,60vh,600px)}
+  #tiffin-demo{max-width:400px;height:clamp(380px,52vh,560px)}
+  .strip{height:200px}
   .facts{grid-template-columns:1fr}
   footer{padding:12px 16px}
 }
@@ -119,10 +119,7 @@ footer a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
           <li><strong>AI-forward and easy to find.</strong> Couples and planners now ask AI assistants to shortlist venues. We keep your site&rsquo;s facts clear and easy for those tools to read.</li>
         </ul>
       </div>
-      <figure class="place">
-        <img src="https://www.tiffinfarm.com/photos/hero-barn-dusk-1600.jpg" alt="The Tiffin Farm barn at dusk, with the Blue Ridge in the distance" loading="lazy">
-        <figcaption>The Tiffin Farm barn, Free Union, Virginia</figcaption>
-      </figure>
+      
     </section>
 
     <aside class="panel" aria-labelledby="gs-h2">
@@ -133,6 +130,9 @@ footer a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
     </aside>
   </main>
 
+  <figure class="strip">
+    <img src="https://www.tiffinfarm.com/photos/hero-barn-dusk-1600.jpg" alt="The Tiffin Farm barn at dusk, with the Blue Ridge in the distance" loading="lazy">
+  </figure>
   <footer>
     <span class="foot-contact">Brad O&rsquo;Brien, Molini Studio &middot; <a href="tel:+14342600024">(434) 260-0024</a> &middot; <a href="https://molinistudio.com">molinistudio.com</a> &middot; <a href="https://www.linkedin.com/in/bradleyaobrien/">LinkedIn</a></span>
     <span>Demo prepared by Molini Studio for Tiffin Farm. Inquiries in this demo go to Molini Studio.</span>
